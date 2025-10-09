@@ -20,7 +20,16 @@ def count_mentions(some_colour_word: str):
     """
     # hint - the .lower() method will convert a Python string to lowercase.
     # https://www.w3schools.com/python/ref_string_lower.asp
-    pass
+    import csv
+    with open("data/colours_20_simple.csv") as colour_data:
+        reader = csv.reader(colour_data)
+        next(reader)
+        count = 0
+        for row in reader:
+            names = row[2].lower().strip()
+            if some_colour_word in names:
+                count += 1
+        return count
 
 
 def generate_coloured_text(colour_name: str):
@@ -42,7 +51,16 @@ def generate_coloured_text(colour_name: str):
     Example: supplying the argument "Alizarin Crimson" would result in a return 
     value of '<p style="color:#e32636;">Alizarin Crimson</p>'
     """
-    pass
+    import csv
+    with open("data/colours_865.csv") as colour_data:
+        reader = csv.reader(colour_data)
+        next(reader)
+        for row in reader:
+            names = row[2].lower().strip()
+            hex = row[1].lower().strip()
+            if colour_name.lower() == names:
+                html_string = (f'<p style="color:{hex};">{row[2].strip()}</p>')
+                return html_string
 
 def galactic_speed_percentile(galactic_speed: float):
     """The "galaxies.csv" file is a .csv file WITHOUT a header. It describes
@@ -69,4 +87,17 @@ def galactic_speed_percentile(galactic_speed: float):
         0% of the listed galaxies are travelling faster than 999999km/sec 
     """
     
-    pass
+    import csv
+    with open("data/galaxies.csv") as galaxy_data:
+        reader = csv.reader(galaxy_data)
+        total_galaxies = 0
+        faster_galaxies = 0
+        for row in reader:
+            # number = row[0]
+            speed = float(row[1])
+            total_galaxies +=1
+            if speed > galactic_speed:
+                faster_galaxies +=1
+    percentage = (faster_galaxies / total_galaxies) * 100
+    return percentage
+
