@@ -20,11 +20,10 @@ def count_mentions(some_colour_word: str):
     """
     # hint - the .lower() method will convert a Python string to lowercase.
     # https://www.w3schools.com/python/ref_string_lower.asp
-    import csv
     with open("data/colours_20_simple.csv") as colour_data:
         reader = csv.reader(colour_data)
         next(reader)
-        count = 0
+        count = 0 # kept outside because only 1 loop
         for row in reader:
             names = row[2].lower().strip()
             if some_colour_word in names:
@@ -56,10 +55,10 @@ def generate_coloured_text(colour_name: str):
         reader = csv.reader(colour_data)
         next(reader)
         for row in reader:
-            names = row[2].lower().strip()
+            names = row[2].strip()
             hex = row[1].lower().strip()
-            if colour_name.lower() == names:
-                html_string = (f'<p style="color:{hex};">{row[2].strip()}</p>')
+            if colour_name.lower() == names.lower():
+                html_string = (f'<p style="color:{hex};">{names}</p>')
                 return html_string
 
 def galactic_speed_percentile(galactic_speed: float):
